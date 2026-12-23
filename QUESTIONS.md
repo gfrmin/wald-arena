@@ -7,8 +7,22 @@ ruled, and a missing key fails loud where it is needed. Each open question block
 
 1. **Question set** (Millionaire): moot. Millionaire's live play is dropped (ruled 2026-09-25); the table that
    stood here is in git history.
+2. **The lookahead memo** (AA-Omniscience): `board.forget_lookahead` drops wald's `World.work()` memo between a
+   learning plate's episodes by reaching into a private attribute of the pinned wald. It stays until wald rules on
+   the memo: wald's brief 010 ("the plate owns the lookahead's memo", written 2026-10-01, `gfrmin/wald` `3a0b104`).
+   When the builder's PR is merged and a signed release names it, the pin is bumped and the call deleted.
+   Measured against its PR (`gfrmin/wald` #13, unmerged, 2026-10-01), as this board plays: 100 fresh episodes of
+   stage 2's p = 1, c = 1 pack, Counts removed, each on a new `wald.plate(world)` (`board.play_plate(fresh=True)`),
+   on steel. v0.2.1: 17.1 s, the World's memo shared across the plates. The PR: 153.9 s, about 9× slower, since
+   each new plate starts with an empty memo. The acts are identical, and peak memory is 1.25 GB in both. A plate's
+   300 fresh episodes would take about 7.5 minutes rather than about 50 s, small beside a learning plate's
+   2.5–4.2 hours. If it matters, the fix is wald's: this board does not reach into the kernel again. See the Finding "wald's episode cost grows with the Counts".
 
 ## Status: brief 002, as of 2026-09-25 (wald 0.1.0)
+
+**Brief 002 is played to its verdicts** (2026-10-01, PR #4, `51f5adc`): the board is
+`showcases/omniscience/runs/run/SCOREBOARD-stage2.md`, and "Stage 2's test half", below, holds the verdicts, the
+audit and the dollars. The status that follows is as of 2026-09-25 and is kept as the record.
 
 **Built** (`showcases/omniscience/`, def8698), against brief 002 as drafted:
 - the loader, pinned to the public CSV's sha256; the seeded draw, and the calibration/test split stratified by domain
@@ -247,8 +261,8 @@ Anthropic as above.
 
 Each total is primary + second opinion (`claude-opus-5-5`) + grader.
 
-**Still open:** the owner's go on stage 2's calibration half (`go.stage2`), then, after the cut table on all 300
-calibration records, the go on its test half (`go.stage2_test`). See "Stage 2, built", below.
+**Nothing is open for brief 002.** Both goes were given and both halves played (below). What waits is wald's: the
+lookahead memo (Open, 2).
 
 ### Stage 2's test half (2026-09-30 – 10-01): played, audited, the verdicts printed
 
